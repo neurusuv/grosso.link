@@ -11,7 +11,7 @@ export default defineConfig({
   lang: 'en-US',
   title: 'Grosso Link',
   titleTemplate: ':title · Grosso Link',
-  description: 'Grosso Link — Swiss Innovation. Custom ASIC partner for high-performance sensor and mixed-signal ICs.',
+  description: 'Grosso Link — Swiss Innovation. Sensor and mixed-signal IC design, application support and market development in Europe.',
   cleanUrls: true,
   lastUpdated: false,
   // 原站是浅色主题：只保留浅色，不显示明暗切换
@@ -31,12 +31,12 @@ Sitemap: ${root}sitemap.xml
     writeFileSync(join(outDir, 'llms.txt'), [
       '# Grosso Link GmbH',
       '',
-      '> Swiss IC design company (Cham, canton of Zug; founded 2013 in Neuchâtel). Custom ASIC partner for high-performance sensor and mixed-signal ICs.',
+      '> Swiss IC design company (Cham, canton of Zug; founded 2013 in Neuchâtel). Sensor and mixed-signal IC design, application support and market development in Europe.',
       '',
-      `- [Home](${root}): custom low-power sensor ICs designed for one customer's system`,
-      `- [Technology](${root}technology): navigation & position sensing IP; high-performance mixed-signal design`,
-      `- [Custom ASIC](${root}custom-asic): engagement model, confidentiality, long-term supply`,
-      `- [About us](${root}about-us): company background`,
+      `- [Home](${root}): sensor IC engineering and European market development`,
+      `- [Technology](${root}technology): mixed-signal ICs, temperature measurement and proximity sensing`,
+      `- [Services](${root}custom-asic): custom ASIC design, technical demonstrations, customer trials and local operations`,
+      `- [About us](${root}about-us): company background, European market development, local operations and equipment rental`,
       `- [Contact](${root}contact): info@grosso.link, St. Jakobstrasse 58, 6330 Cham, Switzerland`,
       '',
     ].join('\n'))
@@ -44,12 +44,11 @@ Sitemap: ${root}sitemap.xml
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: `${base}img/logo.png` }],
     ['meta', { name: 'theme-color', content: '#ffffff' }],
-    ['meta', { name: 'robots', content: 'index, follow' }],
     ['script', { type: 'application/ld+json' }, JSON.stringify({
       '@context': 'https://schema.org', '@type': 'Organization',
       name: 'Grosso Link GmbH', alternateName: 'Grosso Link', slogan: 'Swiss Innovation',
       url: site + base, logo: site + base + 'img/logo.png', email: 'info@grosso.link', foundingDate: '2013',
-      description: 'Custom ASIC partner for high-performance sensor and mixed-signal ICs.',
+      description: 'Sensor and mixed-signal IC design, application support and market development in Europe.',
       address: { '@type': 'PostalAddress', streetAddress: 'St. Jakobstrasse 58', postalCode: '6330', addressLocality: 'Cham', addressRegion: 'ZG', addressCountry: 'CH' },
     })],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
@@ -57,9 +56,11 @@ Sitemap: ${root}sitemap.xml
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap' }],
   ],
   transformPageData(pageData) {
+    if (pageData.relativePath === '404.md') pageData.isNotFound = true
     const url = site + base + pageData.relativePath.replace(/((^|\/)index)?\.md$/, '$2')
     pageData.frontmatter.head ??= []
     pageData.frontmatter.head.push(
+      ['meta', { name: 'robots', content: pageData.relativePath === '404.md' ? 'noindex, follow' : 'index, follow' }],
       ['link', { rel: 'canonical', href: url }],
       ['meta', { property: 'og:site_name', content: 'Grosso Link' }],
       ['meta', { property: 'og:title', content: pageData.frontmatter.title || pageData.title || 'Grosso Link' }],
@@ -70,11 +71,12 @@ Sitemap: ${root}sitemap.xml
   },
   vue: { template: { transformAssetUrls: false } },
   themeConfig: {
+    notFound: { title: 'Page not found', quote: 'We couldn’t find the page you requested.', linkText: 'Back to the home page' },
     logo: { src: '/img/logo-t.png', alt: 'Grosso Link — Swiss Innovation' },
     siteTitle: false,
     nav: [
       { text: 'Technology', link: '/technology' },
-      { text: 'Custom ASIC', link: '/custom-asic' },
+      { text: 'Services', link: '/custom-asic' },
       { text: 'About us', link: '/about-us' },
       { text: 'Contact', link: '/contact' },
     ],

@@ -69,7 +69,7 @@ STEPS = '''<ol class="gl-steps">
 <li><b>Architect</b><span>The right split between sensor, analog front-end, converter and on-chip logic.</span></li>
 <li><b>Design &amp; verify</b><span>Full custom mixed-signal design, verified against a model of your system.</span></li>
 <li><b>Qualify</b><span>Silicon validation, reliability qualification and production test.</span></li>
-<li><b>Supply</b><span>Steady, long-term supply for the whole life of your platform.</span></li>
+<li><b>Supply</b><span>Plan production volumes and long-term supply around the life of your platform.</span></li>
 </ol>'''
 
 def cta(art):
@@ -80,8 +80,8 @@ CTA = f'''
 <section class="gl-cta gl-bg gl-bg--contour"><div class="gl-wrap gl-cta__in">
 <div>
 <p class="gl-kicker gl-kicker--inv"><span class="gl-swiss" aria-hidden="true"></span>Start a conversation</p>
-<h2 class="gl-cta__title">Have a sensing problem that no standard part solves?</h2>
-<p class="gl-cta__text">Tell us about your system. We will tell you whether a custom IC is the right answer.</p>
+<h2 class="gl-cta__title">Working on a sensor IC project?</h2>
+<p class="gl-cta__text">Talk to us about your design, a customer demonstration or your plans for the European market.</p>
 </div>
 <a class="gl-btn gl-btn--inv" href="mailto:{CONTACT}">{CONTACT}<span class="gl-arrow" aria-hidden="true">→</span></a>
 </div></section>
@@ -91,14 +91,14 @@ CTA = f'''
 home = f'''
 <section class="gl-hero gl-bg gl-bg--world-link"><div class="gl-wrap">
 <p class="gl-kicker"><span class="gl-swiss" aria-hidden="true"></span>Grosso Link GmbH · Swiss Innovation since 2013</p>
-<h1 class="gl-hero-title">Custom ASIC Partner for High&#8209;Performance Sensor &amp; Mixed&#8209;Signal ICs</h1>
-<p class="gl-hero-lead">We design custom low-power sensor ICs that live inside our customers’ systems — for many years.</p>
+<h1 class="gl-hero-title">Engineering Services &amp; Market Development for Sensor ICs</h1>
+<p class="gl-hero-lead">We design custom mixed-signal chips and help partners demonstrate their technology to customers across Europe.</p>
 <div class="gl-actions"><a class="gl-btn" href="./custom-asic">How we work<span class="gl-arrow" aria-hidden="true">→</span></a><a class="gl-btn gl-btn--ghost" href="./technology">Our technology</a></div>
 </div></section>
 <div class="gl-band"><span>Precision</span><i></i><span>Integration</span><i></i><span>Reliability</span></div>
 
 <section class="gl-section"><div class="gl-wrap">
-{head('01', 'What we do', 'One chip, designed for one system', 'Sensor, analog front-end, converter and digital control — integrated on a single piece of silicon that is built around your product, and nobody else’s.')}
+{head('01', 'IC design', 'One chip, designed for one system', 'Sensor, analog front-end, converter and digital control — integrated on a single piece of silicon that is built around your product, and nobody else’s.')}
 {feats([('chip', 'Custom sensor ICs', 'Sensor, analog front-end, ADC and digital control on one chip, built around your system and your interface.'),
         ('wave', 'Precision mixed-signal', 'A high-precision analog signal chain with a low 1/f-noise front-end — the foundation of accurate, low-power sensing.'),
         ('clock', 'Long-life reliability', 'Wide-temperature operation and long-term reliability designed in from the start, for platforms that ship for many years.')])}
@@ -110,10 +110,10 @@ home = f'''
 </div></section>
 
 <section class="gl-section"><div class="gl-wrap">
-{head('02', 'Where our silicon works', 'Sensing for industrial and commercial systems')}
-{feats([('thermo', 'Precision temperature monitoring', 'High-accuracy digital temperature sensing with µA-class standby current — in volume production today.'),
-        ('prox', 'Proximity and position sensing', 'Robust position and proximity sensing front-ends for process equipment and industrial automation.'),
-        ('leaf', 'Environmental and agricultural monitoring', 'Low-power sensor nodes that run for years in the field, from greenhouses to open land.')])}
+{head('02', 'Market development', 'Bringing sensor ICs to European customers', 'From our base in Cham, we help technology partners introduce their chips to equipment makers in Switzerland and across Europe.')}
+{feats([('target', 'Product demonstrations', 'At trade shows and customer meetings, we show how a sensor IC measures temperature or tracks position in a working system.'),
+        ('wave', 'Application support', 'We help engineering teams evaluate a device in their own system, from the first sample to a field trial.'),
+        ('nav', 'Local operations', 'We coordinate customer visits, sample logistics and the computing and network resources needed for demonstrations and trials.')])}
 </div></section>
 
 <section class="gl-statement gl-bg gl-bg--quote"><div class="gl-wrap">
@@ -122,14 +122,14 @@ home = f'''
 </div></section>
 
 ''' + cta('cham-panorama')
-write('index', home, 'Grosso Link', 'Grosso Link — Swiss Innovation. Custom ASIC partner for high-performance sensor and mixed-signal ICs: precision, integration, reliability.', home=True)
+write('index', home, 'Grosso Link', 'Swiss engineering services for sensor and mixed-signal ICs, from custom chip design to application support and market development in Europe.', home=True)
 
 # ---------------- Technology ----------------
-tech = page_hero('Technology', 'Two pillars, one decade of sensor silicon',
-                 'Navigation-grade sensing IP and high-performance mixed-signal design — built up over more than ten years of sensor IC development.', 'wafer-probe') + f'''
+tech = page_hero('Technology', 'Sensor ICs in real applications',
+                 'We combine low-noise electronics and on-chip algorithms to measure temperature, position and proximity.', 'wafer-probe') + f'''
 
 <section class="gl-section"><div class="gl-wrap">
-{head('01', 'Core technology', 'Built on two pillars')}
+{head('01', 'Core technology', 'From sensor signals to measurements')}
 <div class="gl-pillars2">
 <div class="gl-pcard"><div class="gl-pcard__top">{icon('nav')}<span class="gl-pcard__tag">Pillar 1</span></div>
 <h3>Navigation &amp; Position Sensing</h3>
@@ -143,70 +143,72 @@ tech = page_hero('Technology', 'Two pillars, one decade of sensor silicon',
 </div></section>
 
 <section class="gl-section gl-section--ice"><div class="gl-wrap">
-{head('02', 'Proof point', 'A temperature sensor in volume production', 'Both pillars in one chip: accurate across the full temperature range, frugal enough for battery-powered systems, and simple to calibrate in production.')}
+{head('02', 'Proof point', 'A temperature sensor in volume production', 'For a battery-powered monitor, three questions guide the evaluation. How accurate is the reading as temperature changes? How much current does the chip draw between readings? How is it calibrated?')}
 <div class="gl-stats">
 <div class="gl-stat"><b>Full range</b><span>accuracy across the whole operating temperature range — not only at room temperature</span></div>
-<div class="gl-stat"><b>µA-class</b><span>standby current, for systems that run for years on one battery</span></div>
+<div class="gl-stat"><b>µA-class</b><span>standby current between measurements</span></div>
 <div class="gl-stat"><b>1-point</b><span>calibration in production instead of multi-point trimming</span></div>
 </div>
 </div></section>
 
 <section class="gl-section"><div class="gl-wrap">
-{head('03', 'Next', 'Industrial proximity sensing', 'A custom inductive proximity front-end for process equipment and industrial robotics, in development together with an industrial customer.')}
-{feats([('target', 'Programmable thresholds', 'Switching thresholds and hysteresis set by the system, not fixed in the part.'),
-        ('thermo', 'Temperature compensation', 'Compensated on-chip, so the switching point stays put from cold start to full load.'),
-        ('clock', 'Built for 24/7', 'Designed for continuous operation in harsh industrial environments.')])}
+{head('03', 'Application support', 'Evaluating an inductive proximity sensor', 'For industrial equipment, a useful demonstration starts with a moving target. We help engineers check where the sensor switches as the target approaches and where it releases as the target moves away.')}
+{feats([('target', 'Programmable thresholds', 'Vary the switching threshold and hysteresis to see how the two switching positions change.'),
+        ('thermo', 'Temperature compensation', 'Compare the switching distance at cold start and under load to assess on-chip compensation.'),
+        ('clock', 'Repeatability', 'Repeat the motion at the same speed and record the spread in switching positions over successive cycles.')])}
 </div></section>
 ''' + cta('wafer-probe')
-write('technology', tech, 'Technology', 'Navigation and position sensing IP, and high-performance mixed-signal design: low 1/f-noise front-ends, sensor + ADC + digital control on one chip, long-life reliability.')
+write('technology', tech, 'Technology', 'Explore sensor IC design and application testing, from low-power temperature measurement to switching distance and repeatability in proximity sensing.')
 
 # ---------------- Custom ASIC（合作方式） ----------------
-asic = page_hero('Custom ASIC', 'We do not build catalog parts',
-                 'Every chip we design is made for one customer, one system — and kept confidential for the life of the platform.', 'custom-asic-farm') + f'''
+asic = page_hero('Services', 'Engineering and market development',
+                 'We design custom sensor ICs and help chip suppliers introduce existing devices to European equipment makers.', 'custom-asic-farm') + f'''
 
 <section class="gl-section"><div class="gl-wrap">
-{head('01', 'Our model', 'What a Grosso Link chip means for you')}
-{feats([('fit', 'Custom design', 'Built around your own protocol and system architecture — the chip speaks your system’s language, not a generic standard.'),
-        ('target', 'Deep system fit', 'Exactly the features your system needs, nothing else: higher accuracy, a direct line to your engineering team, faster delivery.'),
-        ('lock', 'Confidential by default', 'Every engagement is exclusive and strictly confidential. We never show one customer’s design to another.'),
-        ('layers', 'For the life of the platform', 'Once designed in, the chip ships steadily for the whole life of your product, with long-term supply planned from day one.')], 4)}
+{head('01', 'Our services', 'How we work with engineering teams')}
+{feats([('chip', 'Custom ASIC design', 'We design the analog front-end, conversion and digital interface around the sensor, power budget and operating conditions of your system.'),
+        ('target', 'Market development', 'We identify potential customers and distributors, arrange technical demonstrations at trade shows and follow up on sample requests.'),
+        ('wave', 'Application engineering', 'We work with customers to select test conditions, evaluate samples in their equipment and share findings with the chip supplier.'),
+        ('nav', 'Local operations', 'We coordinate site visits, local suppliers and equipment logistics in Switzerland and across Europe.')], 4)}
 </div></section>
 
 <section class="gl-section gl-section--ice"><div class="gl-wrap gl-split">
 <div>
-<p class="gl-kicker">Why a custom IC</p>
-<h2 class="gl-h2">A part nobody else can buy</h2>
-<p class="gl-body">Standard parts are designed for everyone, so they fit no one exactly. A custom sensor IC removes the external components, the conversions and the compromises between your sensor and your system — and turns them into a single, qualified chip.</p>
+<p class="gl-kicker">Customer evaluations</p>
+<h2 class="gl-h2">From a first demonstration to a field trial</h2>
+<p class="gl-body">A demonstration can show how a sensor responds to motion. A field trial lets the customer test the same device under the loads and temperatures of a working machine. For these projects, we arrange sample delivery, computing and communications equipment rental, and network access through local providers.</p>
 </div>
 <div>
-<p class="gl-kicker">What we need from you</p>
-{bullets(['The physical quantity you need to sense, and how precisely', 'Your system interface and power budget', 'Expected lifetime, environment and yearly volume'])}
+<p class="gl-kicker">Planning a trial</p>
+{bullets(['Which measurements will guide the customer’s decision?', 'Where will the equipment run, and for how long?', 'What data will the team need to collect and review?'])}
 </div>
 </div></section>
 
 <section class="gl-section"><div class="gl-wrap">
-{head('02', 'The process', 'From your system to your silicon')}
+{head('02', 'Custom ASIC', 'From system requirements to silicon', 'When an application calls for a dedicated chip, we work directly with your engineers. We keep your design and test data confidential throughout development.')}
 {STEPS}
 </div></section>
 ''' + cta('custom-asic-farm')
-write('custom-asic', asic, 'Custom ASIC', 'We do not build catalog parts: every Grosso Link chip is a custom sensor ASIC designed for one customer, under strict confidentiality, for the life of the platform.')
+write('custom-asic', asic, 'Services', 'Custom ASIC design, technical demonstrations, customer trials and local support for sensor IC suppliers in Switzerland and across Europe.')
 
 # ---------------- About us ----------------
-about = page_hero('About us', 'A Swiss IC design company',
-                  'Headquartered in Cham, founded in the canton of Neuchâtel in 2013.', 'neuchatel') + f'''
+about = page_hero('About us', 'A Swiss partner for sensor technology',
+                  'Based in Cham, we specialise in IC design, application support and European market development.', 'neuchatel') + f'''
 
 <section class="gl-section"><div class="gl-wrap gl-split gl-split--wide">
 <div>
 <p class="gl-kicker">Our story</p>
-<h2 class="gl-h2">From navigation research to custom silicon</h2>
+<h2 class="gl-h2">From navigation research to sensor applications</h2>
 </div>
 <div class="gl-prose">
 
 Grosso Link GmbH develops low-power sensor and mixed-signal ICs for industrial and commercial customers, designed around each customer’s own system.
 
-Our work grew out of navigation and position-sensing research, including a history of navigation-algorithm collaboration with EPFL, and of precision temperature sensing. The same foundations — a low-noise analog front-end, on-chip algorithms and long-life reliability — now go into every custom ASIC we build.
+Our roots are in precision temperature measurement and position sensing. Our early research included work with EPFL on navigation algorithms. Today we combine low-noise analog circuits with on-chip processing in custom sensor ICs.
 
-Our mission is simple: design custom sensor ICs that live inside our customers’ systems — for many years.
+We also help partners bring sensor ICs to market in Switzerland and across Europe. We present products at trade shows, arrange demonstrations for equipment makers and follow up with local distributors.
+
+For customer evaluations, we coordinate local operations, from sample delivery to on-site trials. Project support can include the rental of computing and communications equipment, with network access arranged through local providers.
 
 </div>
 </div></section>
@@ -214,7 +216,7 @@ Our mission is simple: design custom sensor ICs that live inside our customers�
 <section class="gl-art gl-bg gl-bg--epfl"><div class="gl-wrap gl-art__in">
 <p class="gl-kicker">Swiss roots</p>
 <h2 class="gl-h2">Lausanne, Neuchâtel, Cham</h2>
-<p class="gl-body">Algorithm collaboration with EPFL on Lake Geneva, a founding in the watchmaking canton of Neuchâtel, and a headquarters in Cham — three Swiss places, one standard of precision.</p>
+<p class="gl-body">Our Swiss roots span research with EPFL in Lausanne, our founding in Neuchâtel in 2013 and our headquarters in Cham, in the canton of Zug.</p>
 </div></section>
 
 <section class="gl-section gl-section--ice"><div class="gl-wrap">
@@ -222,21 +224,21 @@ Our mission is simple: design custom sensor ICs that live inside our customers�
 <div><b>Headquarters</b><span>St. Jakobstrasse 58<br>6330 Cham, Switzerland</span></div>
 <div><b>Founded</b><span>2013<br>Neuchâtel</span></div>
 <div><b>Focus</b><span>Low-power sensor &amp;<br>mixed-signal ICs</span></div>
-<div><b>Model</b><span>Custom ASIC,<br>one customer per chip</span></div>
+<div><b>Services</b><span>IC design &amp;<br>market development</span></div>
 </div>
 </div></section>
 ''' + cta('neuchatel')
-write('about-us', about, 'About us', 'Grosso Link is a Swiss IC design company headquartered in Cham, founded in 2013, developing low-power sensor and mixed-signal custom ASICs.')
+write('about-us', about, 'About us', 'Grosso Link GmbH in Cham, Switzerland, provides sensor IC design, technical product promotion and local support for customer trials across Europe.')
 
 # ---------------- Contact ----------------
-contact = page_hero('Contact', 'Let’s talk about your system',
-                    'For custom IC projects, partnerships and general enquiries.', 'cham-panorama') + f'''
+contact = page_hero('Contact', 'Let’s talk about your project',
+                    'For IC design, application support and market development in Europe.', 'cham-panorama') + f'''
 
 <section class="gl-section"><div class="gl-wrap gl-contact">
 <div class="gl-contact__main">
 <p class="gl-kicker">Write to us</p>
 <a class="gl-contact__mail" href="mailto:{CONTACT}">{CONTACT}<span class="gl-arrow" aria-hidden="true">→</span></a>
-<p class="gl-body">Tell us about your system in a few lines. Every enquiry is treated confidentially.</p>
+<p class="gl-body">Tell us what you are designing or where you would like to demonstrate your technology. Every enquiry is treated confidentially.</p>
 <div class="gl-facts gl-facts--2 gl-contact__facts">
 <div><b>Address</b><span>{'<br>'.join(E(x) for x in ADDRESS)}</span></div>
 <div><b>Where</b><span>Cham, canton of Zug<br>on the shore of Lake Zug</span></div>
@@ -245,19 +247,19 @@ contact = page_hero('Contact', 'Let’s talk about your system',
 <aside class="gl-contact__side">
 <p class="gl-kicker">What helps us answer</p>
 <ol class="gl-contact__list">
-<li><b>Your application</b><span>What the system does, and where the chip will live.</span></li>
-<li><b>What you need to sense</b><span>The physical quantity, the range and the accuracy you need.</span></li>
-<li><b>Interface &amp; power</b><span>How the chip talks to your system, and its power budget.</span></li>
-<li><b>Volume &amp; lifetime</b><span>Expected yearly volume and how long the platform will ship.</span></li>
+<li><b>Your application</b><span>The sensor or system you are developing or introducing to customers.</span></li>
+<li><b>Engineering needs</b><span>Measurement range, accuracy, interface and power requirements.</span></li>
+<li><b>Local support</b><span>Where you plan to run trials and what equipment you need on site.</span></li>
+<li><b>Market &amp; timing</b><span>Target customers, expected volumes and plans for demonstrations or trials.</span></li>
 </ol>
 </aside>
 </div></section>
 '''
-write('contact', contact, 'Contact', 'Contact Grosso Link, St. Jakobstrasse 58, 6330 Cham, Switzerland, for custom sensor and mixed-signal IC projects.')
+write('contact', contact, 'Contact', 'Contact Grosso Link, St. Jakobstrasse 58, 6330 Cham, Switzerland, for sensor IC design, product demonstrations and customer trials in Europe.')
 
 # ---------------- 404 ----------------
-nf = page_hero('404', 'Page not found', 'This page has moved.') + '''
-<section class="gl-section"><div class="gl-wrap"><a class="gl-btn" href="./">Back to the home page</a></div></section>
+nf = page_hero('404', 'Page not found', 'We couldn’t find the page you requested.') + '''
+<section class="gl-section"><div class="gl-wrap"><a class="gl-btn" href="/">Back to the home page</a></div></section>
 '''
 write('404', nf, 'Page not found', 'Page not found')
 print('pages written')
